@@ -38,6 +38,74 @@ int countWatchedRegularEpisodes(Iterable<String> watchedEpisodes) =>
     watchedEpisodes.where(isRegularEpisodeKey).length;
 
 /// Calculates the unwatched episode count for a [LibraryEntry].
+/// Determines whether a regular [episode] (`seasonNumber > 0`) has already
+/// aired, refining date-only TMDB schedules using AniList's exact Unix
+/// airing timestamp when available for single-season anime.
+bool isRegularEpisodeAired({
+  required EpisodeItem episode,
+  required ShowDetail? show,
+  int regularSeasonsCount = 1,
+  DateTime? clock,
+}) {
+  final nowUtc = (clock ?? DateTime.now()).toUtc();
+  final treatAsAiredIfMissingDate = show?.isConcluded ?? false;
+  final nextEp = show?.nextAiringEpisode;
+
+  if (show != null &&
+      show.isAnime &&
+      regularSeasonsCount == 1 &&
+      episode.seasonNumber == 1 &&
+      nextEp != null &&
+      nextEp.airingAtDateTime.isAfter(nowUtc)) {
+    if (episode.episodeNumber < nextEp.episode) return true;
+    if (episode.episodeNumber >= nextEp.episode) return false;
+  }
+
+  return episode.isAired(
+    referenceDate: nowUtc,
+    treatAsAiredIfMissingDate: treatAsAiredIfMissingDate,
+  );
+}
+
+/// Resolves canonical aired regular-episode count and latest aired episode
+/// from [seasons] when available, falling back to [show] summary metadata
+/// while preserving `0` for unaired shows that only have `nextEpisodeToAir`.
+({int totalAired, EpisodeItem? latestAiredEpisode})
+resolveAiredRegularProgress({
+  required ShowDetail show,
+  List<SeasonDetail> seasons = const [],
+  DateTime? clock,
+}) {
+  if (seasons.isNotEmpty) {
+    final regularSeasons = seasons.where((s) => s.seasonNumber > 0).toList()
+      ..sort((a, b) => a.seasonNumber.compareTo(b.seasonNumber));
+    final regularSeasonsCount = regularSeasons.length;
+    final aired = regularSeasons
+        .expand((s) => s.episodes)
+        .where(
+          (e) => isRegularEpisodeAired(
+            episode: e,
+            show: show,
+            regularSeasonsCount: regularSeasonsCount,
+            clock: clock,
+          ),
+        )
+        .toList();
+    return (
+      totalAired: aired.length,
+      latestAiredEpisode: aired.isNotEmpty ? aired.last : null,
+    );
+  }
+  if (show.lastEpisodeToAir == null && show.nextEpisodeToAir != null) {
+    return (totalAired: 0, latestAiredEpisode: null);
+  }
+  return (
+    totalAired: show.numberOfEpisodes,
+    latestAiredEpisode: show.lastEpisodeToAir,
+  );
+}
+
+/// Computes remaining unwatched aired episodes for a library entry.
 int calculateUnwatchedCount(LibraryEntry entry) {
   if (entry.status == WatchStatus.completed ||
       entry.status == WatchStatus.dropped ||
@@ -49,7 +117,8 @@ int calculateUnwatchedCount(LibraryEntry entry) {
     entry.watchedEpisodes,
   );
 
-  if (entry.totalAiredEpisodes != null && entry.totalAiredEpisodes! > 0) {
+  if (entry.totalAiredEpisodes != null) {
+    if (entry.totalAiredEpisodes! <= 0) return 0;
     final diff = entry.totalAiredEpisodes! - watchedRegularCount;
     return diff > 0 ? diff : 0;
   }

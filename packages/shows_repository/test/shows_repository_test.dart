@@ -1656,6 +1656,235 @@ void main() {
         expect(statuses, {'113': 'Returning Series'});
         verify(() => tmdbApiClient.getTvDetails(113)).called(1);
       });
+
+      test('bypasses 24h ShowDetail and AnimeMetadata cache when '
+          'nextAiringEpisode has elapsed', () async {
+        final fixedNow = DateTime.utc(2026, 11, 27, 20);
+        final elapsedAiringAt =
+            DateTime.utc(2026, 11, 27, 12).millisecondsSinceEpoch ~/ 1000;
+        final nextWeekAiringAt =
+            DateTime.utc(2026, 12, 4, 12).millisecondsSinceEpoch ~/ 1000;
+
+        final customRepo = ShowsRepository(
+          tmdbApiClient: tmdbApiClient,
+          animeApiClient: animeApiClient,
+          cacheClient: cacheClient,
+          clock: () => fixedNow,
+        );
+
+        final cachedShow = ShowDetail(
+          id: 328010,
+          title: "Devils' Crest",
+          isAnime: true,
+          status: 'Returning Series',
+          inProduction: true,
+          statusDiscriminationChecked: true,
+          seasonsSplitChecked: true,
+          seasons: const [
+            SeasonSummary(
+              id: 1,
+              seasonNumber: 1,
+              name: 'Season 1',
+              episodeCount: 12,
+            ),
+          ],
+          nextAiringEpisode: AnimeNextAiringEpisode(
+            episode: 5,
+            airingAtEpoch: elapsedAiringAt,
+          ),
+        );
+        when(
+          () => cacheClient.getShow(
+            '328010',
+            locale: any<String?>(named: 'locale'),
+          ),
+        ).thenAnswer(
+          (_) async => CacheEntry<String>(
+            payloadJson: jsonEncode(cachedShow.toJson()),
+            cachedAt: fixedNow.subtract(const Duration(hours: 12)),
+            isExpired: false,
+            data: jsonEncode(cachedShow.toJson()),
+          ),
+        );
+
+        final staleAnimeMeta = AnimeMetadata(
+          anilistId: 199000,
+          nextAiringEpisode: AnimeNextAiringEpisode(
+            episode: 5,
+            airingAtEpoch: elapsedAiringAt,
+          ),
+        );
+        when(() => cacheClient.getAnimeEnrichment('328010')).thenAnswer(
+          (_) async => CacheEntry<String>(
+            payloadJson: jsonEncode(staleAnimeMeta.toJson()),
+            cachedAt: fixedNow.subtract(const Duration(hours: 12)),
+            isExpired: false,
+            data: jsonEncode(staleAnimeMeta.toJson()),
+          ),
+        );
+
+        when(
+          () => tmdbApiClient.getTvDetails(
+            328010,
+            language: any<String?>(named: 'language'),
+          ),
+        ).thenAnswer(
+          (_) async => const TmdbShowDetail(
+            id: 328010,
+            name: "Devils' Crest",
+            genres: [TmdbGenre(id: 16, name: 'Animation')],
+            originCountry: ['JP'],
+            originalLanguage: 'ja',
+            status: 'Returning Series',
+            inProduction: true,
+            numberOfEpisodes: 4,
+            numberOfSeasons: 1,
+            seasons: [
+              TmdbSeasonSummary(
+                id: 1,
+                seasonNumber: 1,
+                name: 'Season 1',
+                episodeCount: 12,
+              ),
+            ],
+          ),
+        );
+        when(
+          () => animeApiClient.enrichAnime(
+            title: any(named: 'title'),
+            originalTitle: any(named: 'originalTitle'),
+            firstAirYear: any(named: 'firstAirYear'),
+          ),
+        ).thenAnswer(
+          (_) async => AnimeMetadata(
+            anilistId: 199000,
+            nextAiringEpisode: AnimeNextAiringEpisode(
+              episode: 6,
+              airingAtEpoch: nextWeekAiringAt,
+            ),
+          ),
+        );
+
+        final refreshed = await customRepo.getShowDetail('328010');
+        expect(refreshed.nextAiringEpisode?.episode, 6);
+        verify(() => tmdbApiClient.getTvDetails(328010)).called(1);
+        verify(
+          () => animeApiClient.enrichAnime(
+            title: any(named: 'title'),
+            originalTitle: any(named: 'originalTitle'),
+            firstAirYear: any(named: 'firstAirYear'),
+          ),
+        ).called(1);
+      });
+
+      test('bypasses 24h ShowDetail cache when nextEpisodeToAir date '
+          'has arrived', () async {
+        final fixedNow = DateTime.utc(2026, 11, 27, 20);
+        final customRepo = ShowsRepository(
+          tmdbApiClient: tmdbApiClient,
+          animeApiClient: animeApiClient,
+          cacheClient: cacheClient,
+          clock: () => fixedNow,
+        );
+
+        const cachedShow = ShowDetail(
+          id: 103540,
+          title: 'Percy Jackson',
+          status: 'Returning Series',
+          inProduction: true,
+          statusDiscriminationChecked: true,
+          nextEpisodeToAir: EpisodeItem(
+            id: 901,
+            seriesId: '103540',
+            episodeNumber: 3,
+            seasonNumber: 3,
+            name: 'Ep 3',
+            airDate: '2026-11-27',
+          ),
+        );
+        when(
+          () => cacheClient.getShow(
+            '103540',
+            locale: any<String?>(named: 'locale'),
+          ),
+        ).thenAnswer(
+          (_) async => CacheEntry<String>(
+            payloadJson: jsonEncode(cachedShow.toJson()),
+            cachedAt: fixedNow.subtract(const Duration(hours: 6)),
+            isExpired: false,
+            data: jsonEncode(cachedShow.toJson()),
+          ),
+        );
+        when(
+          () => tmdbApiClient.getTvDetails(
+            103540,
+            language: any<String?>(named: 'language'),
+          ),
+        ).thenAnswer(
+          (_) async => const TmdbShowDetail(
+            id: 103540,
+            name: 'Percy Jackson',
+            status: 'Returning Series',
+            inProduction: true,
+            nextEpisodeToAir: TmdbEpisode(
+              id: 902,
+              episodeNumber: 4,
+              seasonNumber: 3,
+              name: 'Ep 4',
+              airDate: '2026-12-04',
+            ),
+          ),
+        );
+
+        final refreshed = await customRepo.getShowDetail('103540');
+        expect(refreshed.nextEpisodeToAir?.episodeNumber, 4);
+        verify(() => tmdbApiClient.getTvDetails(103540)).called(1);
+      });
+
+      test('bypasses cached ShowDetail when statusDiscriminationVersion '
+          'is below currentStatusVersion', () async {
+        final legacyPayload = const ShowDetail(
+          id: 120089,
+          title: 'SPY x FAMILY',
+          status: 'Unclear',
+          statusDiscriminationChecked: true,
+        ).toJson()..remove('status_discrimination_version');
+
+        when(
+          () => cacheClient.getShow(
+            '120089',
+            locale: any<String?>(named: 'locale'),
+          ),
+        ).thenAnswer(
+          (_) async => CacheEntry<String>(
+            payloadJson: jsonEncode(legacyPayload),
+            cachedAt: DateTime.now().toUtc(),
+            isExpired: false,
+            data: jsonEncode(legacyPayload),
+          ),
+        );
+        when(
+          () => tmdbApiClient.getTvDetails(
+            120089,
+            language: any<String?>(named: 'language'),
+          ),
+        ).thenAnswer(
+          (_) async => const TmdbShowDetail(
+            id: 120089,
+            name: 'SPY x FAMILY',
+            status: 'Returning Series',
+            inProduction: true,
+          ),
+        );
+
+        final refreshed = await repository.getShowDetail('120089');
+        expect(refreshed.status, 'Returning Series');
+        expect(
+          refreshed.statusDiscriminationVersion,
+          ShowDetail.currentStatusVersion,
+        );
+        verify(() => tmdbApiClient.getTvDetails(120089)).called(1);
+      });
     });
   });
 }

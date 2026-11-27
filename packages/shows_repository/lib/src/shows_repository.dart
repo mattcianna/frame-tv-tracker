@@ -191,6 +191,7 @@ class ShowsRepository {
     String? watchRegion,
     bool forceRefresh = false,
   }) async {
+    var effectiveForceRefresh = forceRefresh;
     if (!forceRefresh) {
       CacheEntry<String>? cached;
       try {
@@ -204,13 +205,24 @@ class ShowsRepository {
             detail.isAnime &&
             detail.seasons.where((s) => s.seasonNumber > 0).length <= 1 &&
             !detail.seasonsSplitChecked;
-        final needsStatusCheck = !detail.statusDiscriminationChecked;
-        if (!needsSplitCheck && !needsStatusCheck) {
+        final needsStatusCheck =
+            !detail.statusDiscriminationChecked ||
+            detail.statusDiscriminationVersion <
+                ShowDetail.currentStatusVersion;
+        final now = _clock();
+        final hasScheduleElapsed =
+            (detail.nextAiringEpisode != null &&
+                !detail.nextAiringEpisode!.airingAtDateTime.isAfter(now)) ||
+            (detail.nextEpisodeToAir != null &&
+                detail.nextEpisodeToAir!.isAired(referenceDate: now));
+        if (!needsSplitCheck && !needsStatusCheck && !hasScheduleElapsed) {
           if (watchRegion != null && detail.watchRegion != watchRegion) {
             detail = detail.copyWithWatchRegion(watchRegion);
           }
           return detail;
         }
+        effectiveForceRefresh =
+            forceRefresh || hasScheduleElapsed || needsStatusCheck;
       }
     }
 
@@ -232,7 +244,7 @@ class ShowsRepository {
           title: tmdbDetail.name,
           originalTitle: tmdbDetail.originalName,
           firstAirDate: tmdbDetail.firstAirDate,
-          forceRefresh: forceRefresh,
+          forceRefresh: effectiveForceRefresh,
         );
       }
 
@@ -318,7 +330,13 @@ class ShowsRepository {
         if (cached != null && !cached.isExpired) {
           final decoded = jsonDecode(cached.payloadJson);
           if (decoded is Map<String, dynamic>) {
-            return AnimeMetadata.fromJson(decoded);
+            final metadata = AnimeMetadata.fromJson(decoded);
+            final nextEp = metadata.nextAiringEpisode;
+            final hasElapsed =
+                nextEp != null && !nextEp.airingAtDateTime.isAfter(_clock());
+            if (!hasElapsed) {
+              return metadata;
+            }
           }
         }
       } on Object catch (_) {

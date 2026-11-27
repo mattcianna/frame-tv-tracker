@@ -395,5 +395,120 @@ void main() {
         expect(formatAirTargetLabel(l10n, null), isNull);
       });
     });
+
+    group('aired progress & zero-aired entries', () {
+      test(
+        'calculateUnwatchedCount returns 0 when totalAiredEpisodes is 0',
+        () {
+          final unaired = baseEntry.copyWith(totalAiredEpisodes: 0);
+          expect(calculateUnwatchedCount(unaired), 0);
+          expect(
+            calculateUnwatchedCount(baseEntry.copyWith(totalAiredEpisodes: -1)),
+            0,
+          );
+        },
+      );
+
+      test('resolveAiredRegularProgress returns 0 for unaired show even when '
+          'TMDB numberOfEpisodes is 1', () {
+        const harryPotter = ShowDetail(
+          id: 224377,
+          title: 'Harry Potter',
+          status: 'In Production',
+          inProduction: true,
+          numberOfEpisodes: 1,
+          nextEpisodeToAir: EpisodeItem(
+            id: 901,
+            seriesId: '224377',
+            episodeNumber: 1,
+            seasonNumber: 1,
+            name: 'Pilot',
+            airDate: '2026-12-25',
+          ),
+        );
+
+        final progressNoSeasons = resolveAiredRegularProgress(
+          show: harryPotter,
+          clock: DateTime.utc(2026, 11, 27, 21),
+        );
+        expect(progressNoSeasons.totalAired, 0);
+        expect(progressNoSeasons.latestAiredEpisode, isNull);
+
+        const season1 = SeasonDetail(
+          id: 1,
+          seriesId: '224377',
+          seasonNumber: 1,
+          name: 'Season 1',
+          episodes: [
+            EpisodeItem(
+              id: 901,
+              seriesId: '224377',
+              episodeNumber: 1,
+              seasonNumber: 1,
+              name: 'Pilot',
+              airDate: '2026-12-25',
+            ),
+          ],
+        );
+        final progressWithSeason = resolveAiredRegularProgress(
+          show: harryPotter,
+          seasons: const [season1],
+          clock: DateTime.utc(2026, 11, 27, 21),
+        );
+        expect(progressWithSeason.totalAired, 0);
+        expect(progressWithSeason.latestAiredEpisode, isNull);
+      });
+
+      test('isRegularEpisodeAired uses AniList nextAiringEpisode timestamp '
+          'to gate today episodes before vs after air hour', () {
+        final ep5Timestamp =
+            DateTime.utc(2026, 11, 27, 12).millisecondsSinceEpoch ~/ 1000;
+        final ep6Timestamp =
+            DateTime.utc(2026, 12, 4, 12).millisecondsSinceEpoch ~/ 1000;
+
+        final beforeAir = ShowDetail(
+          id: 328010,
+          title: "Devils' Crest",
+          isAnime: true,
+          status: 'Returning Series',
+          nextAiringEpisode: AnimeNextAiringEpisode(
+            episode: 5,
+            airingAtEpoch: ep5Timestamp,
+          ),
+        );
+        const ep5 = EpisodeItem(
+          id: 5,
+          seriesId: '328010',
+          episodeNumber: 5,
+          seasonNumber: 1,
+          name: 'Devil',
+          airDate: '2026-11-27',
+        );
+
+        expect(
+          isRegularEpisodeAired(
+            episode: ep5,
+            show: beforeAir,
+            clock: DateTime.utc(2026, 11, 27, 10),
+          ),
+          isFalse,
+        );
+
+        final afterRollover = beforeAir.copyWith(
+          nextAiringEpisode: AnimeNextAiringEpisode(
+            episode: 6,
+            airingAtEpoch: ep6Timestamp,
+          ),
+        );
+        expect(
+          isRegularEpisodeAired(
+            episode: ep5,
+            show: afterRollover,
+            clock: DateTime.utc(2026, 11, 27, 13),
+          ),
+          isTrue,
+        );
+      });
+    });
   });
 }

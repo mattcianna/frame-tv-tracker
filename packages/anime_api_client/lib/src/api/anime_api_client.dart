@@ -179,6 +179,140 @@ query ($search: String, $seasonYear: Int) {
     return null;
   }
 
+  static const String _aniListByIdQuery = r'''
+query ($id: Int) {
+  Media(id: $id, type: ANIME) {
+    id
+    relations {
+      edges {
+        relationType
+        node {
+          id
+          title {
+            romaji
+            english
+            native
+          }
+          format
+          status
+          relations {
+            edges {
+              relationType
+              node {
+                id
+                title {
+                  romaji
+                  english
+                  native
+                }
+                format
+                status
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+''';
+
+  Future<void> _followDeepSequelChain(Map<String, dynamic> rootMedia) async {
+    if (_hasActiveOrUpcomingTvSequel(rootMedia)) return;
+
+    const maxHops = 3;
+    final queriedIds = <int>{};
+
+    for (var hop = 0; hop < maxHops; hop++) {
+      final leaves = <Map<String, dynamic>>[];
+      _collectTruncatedSequelLeaves(
+        node: rootMedia,
+        depth: 0,
+        visited: <int>{},
+        queriedIds: queriedIds,
+        out: leaves,
+      );
+      if (leaves.isEmpty) break;
+
+      for (final leaf in leaves) {
+        final leafId = (leaf['id'] as num?)?.toInt();
+        if (leafId == null || !queriedIds.add(leafId)) continue;
+
+        try {
+          final response = await _anilistDio.post<dynamic>(
+            _anilistEndpoint,
+            data: {
+              'query': _aniListByIdQuery,
+              'variables': {'id': leafId},
+            },
+          );
+          final body = response.data;
+          if (body is! Map<String, dynamic>) continue;
+          final dataMap = body['data'];
+          if (dataMap is! Map<String, dynamic>) continue;
+          final media = dataMap['Media'];
+          if (media is! Map<String, dynamic>) continue;
+          final relations = media['relations'];
+          if (relations is Map<String, dynamic>) {
+            leaf['relations'] = relations;
+          }
+        } on Object catch (_) {
+          // Best-effort follow-up query; ignore failures for this leaf.
+        }
+      }
+
+      if (_hasActiveOrUpcomingTvSequel(rootMedia)) break;
+    }
+  }
+
+  void _collectTruncatedSequelLeaves({
+    required Map<String, dynamic> node,
+    required int depth,
+    required Set<int> visited,
+    required Set<int> queriedIds,
+    required List<Map<String, dynamic>> out,
+  }) {
+    const tvFormats = {'TV', 'TV_SHORT', 'ONA'};
+    final rawRelations = node['relations'];
+    if (rawRelations is! Map<String, dynamic>) return;
+    final rawEdges = rawRelations['edges'];
+    if (rawEdges is! List) return;
+
+    for (final edge in rawEdges) {
+      if (edge is! Map<String, dynamic>) continue;
+      if (edge['relationType'] != 'SEQUEL') continue;
+      final child = edge['node'];
+      if (child is! Map<String, dynamic>) continue;
+      final childId = (child['id'] as num?)?.toInt();
+      if (childId == null || !visited.add(childId)) continue;
+
+      final childDepth = depth + 1;
+      final childRelations = child['relations'];
+      final childEdges = childRelations is Map<String, dynamic>
+          ? childRelations['edges']
+          : null;
+      if (childEdges is List) {
+        if (childEdges.isEmpty) {
+          final format = child['format'] as String?;
+          if (childDepth >= 2 &&
+              child['status'] == 'FINISHED' &&
+              (format == null || tvFormats.contains(format)) &&
+              !queriedIds.contains(childId)) {
+            out.add(child);
+          }
+        } else {
+          _collectTruncatedSequelLeaves(
+            node: child,
+            depth: childDepth,
+            visited: visited,
+            queriedIds: queriedIds,
+            out: out,
+          );
+        }
+      }
+    }
+  }
+
   Future<AnimeMetadata?> _queryAniList({
     required String search,
     int? seasonYear,
@@ -200,6 +334,8 @@ query ($search: String, $seasonYear: Int) {
 
       final media = dataMap['Media'];
       if (media is! Map<String, dynamic>) return null;
+
+      await _followDeepSequelChain(media);
 
       return _parseAniListMedia(media);
     } on DioException catch (e) {

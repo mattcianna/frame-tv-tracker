@@ -49,6 +49,7 @@ class ShowDetail extends Equatable {
     this.type,
     this.inProduction = false,
     this.statusDiscriminationChecked = false,
+    this.statusDiscriminationVersion = currentStatusVersion,
   });
 
   /// Creates a [ShowDetail] from a [TmdbShowDetail], optional [watchRegion],
@@ -242,6 +243,8 @@ class ShowDetail extends Equatable {
       inProduction: json['in_production'] as bool? ?? false,
       statusDiscriminationChecked:
           json['status_discrimination_checked'] as bool? ?? false,
+      statusDiscriminationVersion:
+          (json['status_discrimination_version'] as num?)?.toInt() ?? 0,
     );
   }
 
@@ -373,6 +376,12 @@ class ShowDetail extends Equatable {
   /// Whether 3-state status discrimination has been verified for this entry.
   final bool statusDiscriminationChecked;
 
+  /// Cache schema version for [statusDiscriminationChecked].
+  static const int currentStatusVersion = 2;
+
+  /// Cache schema version for [statusDiscriminationChecked].
+  final int statusDiscriminationVersion;
+
   /// Whether the series broadcast status is unclear / to be determined.
   bool get isUnclear => status == 'Unclear';
 
@@ -442,6 +451,7 @@ class ShowDetail extends Equatable {
     String? type,
     bool? inProduction,
     bool? statusDiscriminationChecked,
+    int? statusDiscriminationVersion,
   }) {
     return ShowDetail(
       id: id ?? this.id,
@@ -487,6 +497,8 @@ class ShowDetail extends Equatable {
       inProduction: inProduction ?? this.inProduction,
       statusDiscriminationChecked:
           statusDiscriminationChecked ?? this.statusDiscriminationChecked,
+      statusDiscriminationVersion:
+          statusDiscriminationVersion ?? this.statusDiscriminationVersion,
     );
   }
 
@@ -536,6 +548,7 @@ class ShowDetail extends Equatable {
     'type': type,
     'in_production': inProduction,
     'status_discrimination_checked': statusDiscriminationChecked,
+    'status_discrimination_version': statusDiscriminationVersion,
   };
 
   @override
@@ -580,5 +593,6 @@ class ShowDetail extends Equatable {
     type,
     inProduction,
     statusDiscriminationChecked,
+    statusDiscriminationVersion,
   ];
 }

@@ -558,6 +558,165 @@ void main() {
           );
         },
       );
+
+      test(
+        'toWatchEntries excludes planToWatch and watching shows with 0 aired '
+        'episodes while keeping them in countdownEntries',
+        () {
+          final tomorrow = DateTime.now()
+              .toUtc()
+              .add(const Duration(days: 1))
+              .toIso8601String()
+              .split('T')
+              .first;
+          final unairedPlan = entry1.copyWith(
+            seriesId: '224377',
+            title: 'Harry Potter',
+            status: WatchStatus.planToWatch,
+            seriesStatus: 'In Production',
+            watchedEpisodes: const {},
+            totalAiredEpisodes: 0,
+            nextAirDate: tomorrow,
+            nextAirLabel: 'S1E1',
+          );
+          final unairedWatching = unairedPlan.copyWith(
+            seriesId: '224378',
+            status: WatchStatus.watching,
+          );
+          final airingWatching = entry1.copyWith(
+            seriesId: '1396',
+            totalAiredEpisodes: 62,
+          );
+
+          final state = LibraryState(
+            allEntries: [unairedPlan, unairedWatching, airingWatching],
+          );
+
+          expect(state.toWatchEntries.map((e) => e.seriesId), ['1396']);
+          expect(state.countdownEntries.map((e) => e.seriesId), ['224378']);
+        },
+      );
+
+      blocTest<LibraryBloc, LibraryState>(
+        'forces metadata and season sync when nextAirDate has elapsed',
+        build: () {
+          const updatedShow = ShowDetail(
+            id: 328010,
+            title: "Devils' Crest",
+            isAnime: true,
+            status: 'Returning Series',
+            inProduction: true,
+            numberOfEpisodes: 4,
+            seasons: [
+              SeasonSummary(
+                id: 1,
+                seasonNumber: 1,
+                name: 'Season 1',
+                episodeCount: 12,
+              ),
+            ],
+            lastEpisodeToAir: EpisodeItem(
+              id: 4,
+              seriesId: '328010',
+              episodeNumber: 4,
+              seasonNumber: 1,
+              name: 'Ep 4',
+              airDate: '2026-11-20',
+            ),
+            nextAiringEpisode: AnimeNextAiringEpisode(
+              episode: 6,
+              airingAtEpoch: 4102444800,
+            ),
+          );
+          final updatedSeason1 = SeasonDetail(
+            id: 1,
+            seriesId: '328010',
+            seasonNumber: 1,
+            name: 'Season 1',
+            episodes: [
+              for (var i = 1; i <= 5; i++)
+                EpisodeItem(
+                  id: i,
+                  seriesId: '328010',
+                  episodeNumber: i,
+                  seasonNumber: 1,
+                  name: 'Ep $i',
+                  airDate: '2020-01-0$i',
+                ),
+            ],
+          );
+
+          when(
+            () => showsRepository.getShowDetail(
+              '328010',
+              language: any(named: 'language'),
+              watchRegion: any(named: 'watchRegion'),
+              forceRefresh: true,
+            ),
+          ).thenAnswer((_) async => updatedShow);
+          when(
+            () => showsRepository.getMultipleSeasons(
+              '328010',
+              const [1],
+              language: any(named: 'language'),
+              forceRefresh: true,
+            ),
+          ).thenAnswer((_) async => [updatedSeason1]);
+          when(
+            () => libraryRepository.upsertLibraryEntry(
+              uid: any(named: 'uid'),
+              profileId: any(named: 'profileId'),
+              entry: any(named: 'entry'),
+            ),
+          ).thenAnswer((_) async {});
+
+          return LibraryBloc(
+            libraryRepository: libraryRepository,
+            showsRepository: showsRepository,
+          );
+        },
+        act: (bloc) async {
+          bloc.add(
+            const LibraryStarted(uid: testUid, profileId: testProfileId),
+          );
+          await Future<void>.delayed(const Duration(milliseconds: 10));
+          profilesController.add([profile]);
+          libraryController.add([
+            LibraryEntry(
+              seriesId: '328010',
+              uid: testUid,
+              profileId: testProfileId,
+              title: "Devils' Crest",
+              isAnime: true,
+              seriesStatus: 'Returning Series',
+              status: WatchStatus.watching,
+              preferredContentLocale: 'en-US',
+              watchedEpisodes: const {'S1E1', 'S1E2', 'S1E3', 'S1E4'},
+              totalAiredEpisodes: 4,
+              latestKnownEpisodeKey: 'S1E4',
+              nextAirDate: '2020-01-01T00:00:00Z',
+              nextAirLabel: 'Ep. 5',
+              addedAt: DateTime(2026),
+              updatedAt: DateTime(2026),
+            ),
+          ]);
+        },
+        wait: const Duration(milliseconds: 50),
+        verify: (_) {
+          verify(
+            () => libraryRepository.upsertLibraryEntry(
+              uid: testUid,
+              profileId: testProfileId,
+              entry: any(
+                named: 'entry',
+                that: isA<LibraryEntry>()
+                    .having((e) => e.totalAiredEpisodes, 'totalAired', 5)
+                    .having((e) => e.latestKnownEpisodeKey, 'latest', 'S1E5'),
+              ),
+            ),
+          ).called(1);
+        },
+      );
     });
   });
 }

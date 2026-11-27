@@ -490,6 +490,10 @@ class ShowDetailBloc extends Bloc<ShowDetailEvent, ShowDetailState> {
     final rawPoster = show.posterPath;
     final rawBackdrop = show.backdropPath;
     final airInfo = resolveNextUpcomingAirInfo(show);
+    final airedProgress = resolveAiredRegularProgress(
+      show: show,
+      seasons: state.seasons,
+    );
 
     final entry = LibraryEntry(
       seriesId: show.seriesId,
@@ -508,11 +512,9 @@ class ShowDetailBloc extends Bloc<ShowDetailEvent, ShowDetailState> {
       seriesStatus: show.status,
       status: status,
       preferredContentLocale: state.preferredContentLocale,
-      totalAiredEpisodes: state.airedRegularEpisodes.isNotEmpty
-          ? state.airedRegularEpisodes.length
-          : show.numberOfEpisodes,
-      latestKnownEpisodeKey: show.lastEpisodeToAir?.episodeKey,
-      latestKnownEpisodeName: show.lastEpisodeToAir?.name,
+      totalAiredEpisodes: airedProgress.totalAired,
+      latestKnownEpisodeKey: airedProgress.latestAiredEpisode?.episodeKey,
+      latestKnownEpisodeName: airedProgress.latestAiredEpisode?.name,
       nextAirDate: airInfo.nextAirDate,
       nextAirLabel: airInfo.nextAirLabel,
       addedAt: DateTime.now(),
@@ -556,7 +558,10 @@ class ShowDetailBloc extends Bloc<ShowDetailEvent, ShowDetailState> {
 
     try {
       final airInfo = resolveNextUpcomingAirInfo(show);
-      final lastEp = show.lastEpisodeToAir;
+      final airedProgress = resolveAiredRegularProgress(
+        show: show,
+        seasons: seasons,
+      );
       final updatedEntry = LibraryEntry(
         seriesId: entry.seriesId,
         uid: entry.uid,
@@ -575,11 +580,9 @@ class ShowDetailBloc extends Bloc<ShowDetailEvent, ShowDetailState> {
         lastWatchedEpisode: entry.lastWatchedEpisode,
         lastWatchedSeasonNumber: entry.lastWatchedSeasonNumber,
         lastWatchedEpisodeNumber: entry.lastWatchedEpisodeNumber,
-        totalAiredEpisodes: airedRegular.isNotEmpty
-            ? airedRegular.length
-            : show.numberOfEpisodes,
-        latestKnownEpisodeKey: lastEp?.episodeKey,
-        latestKnownEpisodeName: lastEp?.name,
+        totalAiredEpisodes: airedProgress.totalAired,
+        latestKnownEpisodeKey: airedProgress.latestAiredEpisode?.episodeKey,
+        latestKnownEpisodeName: airedProgress.latestAiredEpisode?.name,
         nextAirDate: airInfo.nextAirDate,
         nextAirLabel: airInfo.nextAirLabel,
         addedAt: entry.addedAt,

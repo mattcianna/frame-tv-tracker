@@ -910,5 +910,106 @@ void main() {
         ).called(1);
       },
     );
+
+    blocTest<ShowDetailBloc, ShowDetailState>(
+      'records totalAiredEpisodes = 0 when seasons only contain unaired '
+      'episodes even if TMDB reports numberOfEpisodes = 1',
+      build: () => ShowDetailBloc(
+        showsRepository: showsRepository,
+        libraryRepository: libraryRepository,
+      ),
+      setUp: () {
+        const harryPotter = ShowDetail(
+          id: 224377,
+          title: 'Harry Potter',
+          status: 'In Production',
+          inProduction: true,
+          numberOfEpisodes: 1,
+          nextEpisodeToAir: EpisodeItem(
+            id: 901,
+            seriesId: '224377',
+            episodeNumber: 1,
+            seasonNumber: 1,
+            name: 'Pilot',
+            airDate: '2099-12-25',
+          ),
+          seasons: [
+            SeasonSummary(
+              id: 1,
+              seasonNumber: 1,
+              name: 'Season 1',
+              episodeCount: 1,
+            ),
+          ],
+        );
+        const unairedSeason = SeasonDetail(
+          id: 1,
+          seriesId: '224377',
+          seasonNumber: 1,
+          name: 'Season 1',
+          episodes: [
+            EpisodeItem(
+              id: 901,
+              seriesId: '224377',
+              episodeNumber: 1,
+              seasonNumber: 1,
+              name: 'Pilot',
+              airDate: '2099-12-25',
+            ),
+          ],
+        );
+
+        when(
+          () => showsRepository.getShowDetail(
+            '224377',
+            language: any(named: 'language'),
+            watchRegion: any(named: 'watchRegion'),
+            forceRefresh: any(named: 'forceRefresh'),
+          ),
+        ).thenAnswer((_) async => harryPotter);
+        when(
+          () => showsRepository.getMultipleSeasons(
+            '224377',
+            any(),
+            language: any(named: 'language'),
+            forceRefresh: any(named: 'forceRefresh'),
+          ),
+        ).thenAnswer((_) async => const [unairedSeason]);
+        when(
+          () => libraryRepository.upsertLibraryEntry(
+            uid: any(named: 'uid'),
+            profileId: any(named: 'profileId'),
+            entry: any(named: 'entry'),
+          ),
+        ).thenAnswer((_) async {});
+      },
+      act: (bloc) async {
+        bloc.add(
+          const ShowDetailStarted(
+            seriesId: '224377',
+            uid: testUid,
+            profileId: testProfileId,
+          ),
+        );
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        bloc.add(const ShowDetailAddedToLibrary(WatchStatus.planToWatch));
+      },
+      wait: const Duration(milliseconds: 50),
+      verify: (_) {
+        verify(
+          () => libraryRepository.upsertLibraryEntry(
+            uid: testUid,
+            profileId: testProfileId,
+            entry: any(
+              named: 'entry',
+              that: isA<LibraryEntry>()
+                  .having((e) => e.seriesId, 'seriesId', '224377')
+                  .having((e) => e.totalAiredEpisodes, 'totalAiredEpisodes', 0)
+                  .having((e) => e.latestKnownEpisodeKey, 'latestKey', isNull),
+            ),
+          ),
+        ).called(1);
+      },
+    );
   });
 }

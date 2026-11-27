@@ -83,10 +83,21 @@ final class ShowDetailState extends Equatable {
   Set<String> get watchedEpisodes =>
       libraryEntry?.watchedEpisodes ?? const <String>{};
 
-  /// Whether an episode has aired based on broadcast date or
-  /// concluded series fallback.
-  bool isEpisodeAired(EpisodeItem episode) =>
-      episode.isAired(treatAsAiredIfMissingDate: show?.isConcluded ?? false);
+  /// Whether an episode has aired based on broadcast date, AniList next-airing
+  /// schedule (for single-season anime), or concluded series fallback.
+  bool isEpisodeAired(EpisodeItem episode) {
+    if (episode.seasonNumber == 0) {
+      return episode.isAired(
+        treatAsAiredIfMissingDate: show?.isConcluded ?? false,
+      );
+    }
+    final regularSeasonsCount = seasons.where((s) => s.seasonNumber > 0).length;
+    return isRegularEpisodeAired(
+      episode: episode,
+      show: show,
+      regularSeasonsCount: regularSeasonsCount == 0 ? 1 : regularSeasonsCount,
+    );
+  }
 
   /// All regular season episodes (seasonNumber > 0) that have already aired.
   List<EpisodeItem> get airedRegularEpisodes => seasons
@@ -103,7 +114,13 @@ final class ShowDetailState extends Equatable {
     if (seasons.isNotEmpty) {
       return airedRegularEpisodes.length;
     }
-    return show?.numberOfEpisodes ?? 0;
+    final currentShow = show;
+    if (currentShow != null &&
+        currentShow.lastEpisodeToAir == null &&
+        currentShow.nextEpisodeToAir != null) {
+      return 0;
+    }
+    return currentShow?.numberOfEpisodes ?? 0;
   }
 
   /// Total count of watched aired regular episodes.

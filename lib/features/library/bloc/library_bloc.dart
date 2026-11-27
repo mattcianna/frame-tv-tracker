@@ -178,22 +178,67 @@ class LibraryBloc extends Bloc<LibraryEvent, LibraryState> {
       if (!shouldCheck) continue;
 
       try {
+        final hasEntryAirElapsed =
+            entry.nextAirDate != null &&
+            entry.nextAirDate!.isNotEmpty &&
+            parseUpcomingAirDate(entry.nextAirDate) == null;
+        final effectiveForceRefresh = forceRefresh || hasEntryAirElapsed;
+
         final show = await repo.getShowDetail(
           entry.seriesId,
           language: state.preferredContentLocale,
           watchRegion: state.watchRegion,
-          forceRefresh: forceRefresh,
+          forceRefresh: effectiveForceRefresh,
         );
 
         if (isClosed) return;
 
+        var fetchedSeasons = const <SeasonDetail>[];
+        final regularSeasonNumbers = show.seasons
+            .where((s) => s.seasonNumber > 0)
+            .map((s) => s.seasonNumber)
+            .toList();
+        final shouldFetchSeasons =
+            regularSeasonNumbers.isNotEmpty &&
+            (effectiveForceRefresh ||
+                show.isOngoing ||
+                show.nextEpisodeToAir != null ||
+                show.nextAiringEpisode != null ||
+                show.lastEpisodeToAir == null);
+        if (shouldFetchSeasons) {
+          try {
+            fetchedSeasons = await repo.getMultipleSeasons(
+              entry.seriesId,
+              regularSeasonNumbers,
+              language: state.preferredContentLocale,
+              forceRefresh: effectiveForceRefresh,
+            );
+          } on Object {
+            // Fall back to summary counts if season detail fetch fails.
+          }
+          if (isClosed) return;
+        }
+
+        final airedProgress = resolveAiredRegularProgress(
+          show: show,
+          seasons: fetchedSeasons,
+        );
+        final resolvedTotalAired = airedProgress.totalAired;
+        final resolvedLastEp =
+            airedProgress.latestAiredEpisode ?? show.lastEpisodeToAir;
+        final hasKnownAiredCount =
+            fetchedSeasons.isNotEmpty ||
+            (show.lastEpisodeToAir == null && show.nextEpisodeToAir != null) ||
+            resolvedTotalAired > 0;
+
         final airInfo = resolveNextUpcomingAirInfo(show);
         final hasEpisodeCountChanged =
-            show.numberOfEpisodes > 0 &&
-            show.numberOfEpisodes != entry.totalAiredEpisodes;
+            hasKnownAiredCount &&
+            resolvedTotalAired != entry.totalAiredEpisodes;
         final hasLastEpisodeChanged =
-            show.lastEpisodeToAir != null &&
-            show.lastEpisodeToAir!.episodeKey != entry.latestKnownEpisodeKey;
+            (resolvedLastEp != null &&
+                resolvedLastEp.episodeKey != entry.latestKnownEpisodeKey) ||
+            (resolvedTotalAired == 0 && entry.latestKnownEpisodeKey != null);
         final hasAirInfoChanged =
             airInfo.nextAirDate != entry.nextAirDate ||
             airInfo.nextAirLabel != entry.nextAirLabel;
@@ -226,9 +271,15 @@ class LibraryBloc extends Bloc<LibraryEvent, LibraryState> {
             lastWatchedEpisode: entry.lastWatchedEpisode,
             lastWatchedSeasonNumber: entry.lastWatchedSeasonNumber,
             lastWatchedEpisodeNumber: entry.lastWatchedEpisodeNumber,
-            latestKnownEpisodeKey: show.lastEpisodeToAir?.episodeKey,
-            latestKnownEpisodeName: show.lastEpisodeToAir?.name,
-            totalAiredEpisodes: show.numberOfEpisodes,
+            latestKnownEpisodeKey:
+                resolvedLastEp?.episodeKey ??
+                (resolvedTotalAired == 0 ? null : entry.latestKnownEpisodeKey),
+            latestKnownEpisodeName:
+                resolvedLastEp?.name ??
+                (resolvedTotalAired == 0 ? null : entry.latestKnownEpisodeName),
+            totalAiredEpisodes: hasKnownAiredCount
+                ? resolvedTotalAired
+                : entry.totalAiredEpisodes,
             nextAirDate: airInfo.nextAirDate,
             nextAirLabel: airInfo.nextAirLabel,
             addedAt: entry.addedAt,

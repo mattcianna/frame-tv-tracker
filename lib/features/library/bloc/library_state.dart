@@ -147,8 +147,8 @@ final class LibraryState extends Equatable {
   /// - `Watching` with unwatched aired episodes, OR
   /// - `Plan to Watch`.
   List<LibraryEntry> get toWatchEntries => allEntries.where((entry) {
-    if (entry.status == WatchStatus.planToWatch) return true;
-    if (entry.status == WatchStatus.watching) {
+    if (entry.status == WatchStatus.planToWatch ||
+        entry.status == WatchStatus.watching) {
       return calculateUnwatchedCount(entry) > 0;
     }
     return false;

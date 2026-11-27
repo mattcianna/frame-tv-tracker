@@ -287,5 +287,108 @@ void main() {
       final metadata = await client.enrichAnime(title: 'NonExistentShow');
       expect(metadata, isNull);
     });
+
+    test(
+      'follows truncated depth-2 AniList sequel leaf to detect upcoming season',
+      () async {
+        when(
+          () => mockAniListDio.post<dynamic>(any(), data: any(named: 'data')),
+        ).thenAnswer((invocation) async {
+          final payload =
+              invocation.namedArguments[#data] as Map<String, dynamic>?;
+          final variables = payload?['variables'] as Map<String, dynamic>?;
+          if (variables?['id'] == 158927) {
+            return Response<dynamic>(
+              requestOptions: RequestOptions(path: '/'),
+              data: {
+                'data': {
+                  'Media': {
+                    'id': 158927,
+                    'relations': {
+                      'edges': [
+                        {
+                          'relationType': 'SEQUEL',
+                          'node': {
+                            'id': 177937,
+                            'format': 'TV',
+                            'status': 'FINISHED',
+                            'relations': {
+                              'edges': [
+                                {
+                                  'relationType': 'SEQUEL',
+                                  'node': {
+                                    'id': 219714,
+                                    'format': 'TV',
+                                    'status': 'NOT_YET_RELEASED',
+                                  },
+                                },
+                              ],
+                            },
+                          },
+                        },
+                      ],
+                    },
+                  },
+                },
+              },
+            );
+          }
+          return Response<dynamic>(
+            requestOptions: RequestOptions(path: '/'),
+            data: {
+              'data': {
+                'Media': {
+                  'id': 140960,
+                  'idMal': 50265,
+                  'title': {
+                    'romaji': 'SPY x FAMILY',
+                    'native': 'SPY×FAMILY',
+                    'english': 'SPY x FAMILY',
+                  },
+                  'format': 'TV',
+                  'status': 'FINISHED',
+                  'episodes': 12,
+                  'meanScore': 84,
+                  'studios': {'nodes': <Map<String, dynamic>>[]},
+                  'relations': {
+                    'edges': [
+                      {
+                        'relationType': 'SEQUEL',
+                        'node': {
+                          'id': 142838,
+                          'format': 'TV',
+                          'status': 'FINISHED',
+                          'relations': {
+                            'edges': [
+                              {
+                                'relationType': 'SEQUEL',
+                                'node': {
+                                  'id': 158927,
+                                  'format': 'TV',
+                                  'status': 'FINISHED',
+                                  'relations': {'edges': <dynamic>[]},
+                                },
+                              },
+                            ],
+                          },
+                        },
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          );
+        });
+
+        final metadata = await client.enrichAnime(title: 'SPY x FAMILY');
+
+        expect(metadata, isNotNull);
+        expect(metadata?.hasActiveOrUpcomingTvSequel, isTrue);
+        verify(
+          () => mockAniListDio.post<dynamic>(any(), data: any(named: 'data')),
+        ).called(2);
+      },
+    );
   });
 }
