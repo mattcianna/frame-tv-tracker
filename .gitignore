@@ -53,13 +53,23 @@ firebase/.emulator-data/
 .env.*
 !.env.example
 !.env.firebase.json.example
+!.env.local.json.example
 
 # Local Firebase & personal environment overrides (never commit)
 .env.firebase.json
 .env.tmdb.json
 .env.local.json
 android/app/google-services.json
+android/app/src/*/google-services.json
+android/key.properties
+*.jks
+*.keystore
 ios/Runner/GoogleService-Info.plist
 ios/Flutter/FirebaseLocal.xcconfig
+firebase/.firebase/
 firebase/.firebaserc
+!firebase/.firebaserc.example
 firebase/functions/.secret.local
+!firebase/functions/.secret.local.example
+firebase/scripts/.env*
+firebase/hosting/*.apk

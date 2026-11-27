@@ -1,0 +1,22 @@
+name: shows_repository
+description: Pure-Dart repository combining TMDB, AniList/Jikan, and Drift cache with SWR caching.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  anime_api_client:
+    path: ../anime_api_client
+  equatable: ^2.0.7
+  frame_cache_client:
+    path: ../frame_cache_client
+  meta: ^1.16.0
+  tmdb_api_client:
+    path: ../tmdb_api_client
+
+dev_dependencies:
+  mocktail: ^1.0.4
+  test: ^1.25.15
+  very_good_analysis: ^11.0.0

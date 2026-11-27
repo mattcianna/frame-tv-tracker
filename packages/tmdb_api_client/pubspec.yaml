@@ -1,0 +1,18 @@
+name: tmdb_api_client
+description: TMDB v3/v4 pure-Dart REST API client with Bearer auth, token-bucket rate limiting, defensive parsing, and image resolving.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  dio: ^5.8.0+1
+  equatable: ^2.0.7
+  json_annotation: ^4.12.0
+  meta: ^1.16.0
+
+dev_dependencies:
+  mocktail: ^1.0.4
+  test: ^1.25.15
+  very_good_analysis: ^11.0.0

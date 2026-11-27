@@ -1,0 +1,1145 @@
+{
+  "@@locale": "en",
+  "appTitle": "Frame",
+  "@appTitle": {
+    "description": "Application brand name"
+  },
+  "appTagline": "Your TV & anime episode progress tracker",
+  "@appTagline": {
+    "description": "Application tagline"
+  },
+  "loginTitle": "Sign in to Frame",
+  "@loginTitle": {
+    "description": "Login screen title"
+  },
+  "signUpTitle": "Create Frame account",
+  "@signUpTitle": {
+    "description": "Sign up screen title"
+  },
+  "emailLabel": "Email",
+  "@emailLabel": {
+    "description": "Email input field label"
+  },
+  "passwordLabel": "Password",
+  "@passwordLabel": {
+    "description": "Password input field label"
+  },
+  "displayNameLabel": "Display name (optional)",
+  "@displayNameLabel": {
+    "description": "Display name input field label"
+  },
+  "signInButton": "Sign In",
+  "@signInButton": {
+    "description": "Sign in button text"
+  },
+  "signUpButton": "Create Account",
+  "@signUpButton": {
+    "description": "Sign up button text"
+  },
+  "switchToSignUp": "New here? Create an account",
+  "@switchToSignUp": {
+    "description": "Switch from sign in to sign up"
+  },
+  "switchToSignIn": "Already have an account? Sign in",
+  "@switchToSignIn": {
+    "description": "Switch from sign up to sign in"
+  },
+  "continueWithGoogle": "Continue with Google",
+  "@continueWithGoogle": {
+    "description": "Sign in with Google button"
+  },
+  "devQuickLoginButton": "QA Test Account Sign-In",
+  "@devQuickLoginButton": {
+    "description": "Developer sign in button"
+  },
+  "authInvalidCredentialsError": "Invalid email or password.",
+  "@authInvalidCredentialsError": {
+    "description": "Auth error message for invalid credentials"
+  },
+  "authEmailAlreadyInUseError": "An account with this email already exists.",
+  "@authEmailAlreadyInUseError": {
+    "description": "Auth error message when email is taken"
+  },
+  "authWeakPasswordError": "Password must be at least 6 characters.",
+  "@authWeakPasswordError": {
+    "description": "Auth error message for weak password"
+  },
+  "authNetworkError": "Network error. Check your connection and try again.",
+  "@authNetworkError": {
+    "description": "Auth error message for network failure"
+  },
+  "authGoogleCancelledError": "Google sign-in was cancelled.",
+  "@authGoogleCancelledError": {
+    "description": "Auth error message for cancelled Google sign-in"
+  },
+  "authUnknownError": "Authentication failed. Please try again.",
+  "@authUnknownError": {
+    "description": "Generic authentication error message"
+  },
+  "authEmailRequiredError": "Enter your email address.",
+  "@authEmailRequiredError": {
+    "description": "Validation error for missing email"
+  },
+  "authPasswordRequiredError": "Enter your password.",
+  "@authPasswordRequiredError": {
+    "description": "Validation error for missing password"
+  },
+  "navLibrary": "Library",
+  "@navLibrary": {
+    "description": "Bottom nav library tab label"
+  },
+  "navDiscover": "Discover",
+  "@navDiscover": {
+    "description": "Bottom nav discover tab label"
+  },
+  "navHistory": "History",
+  "@navHistory": {
+    "description": "Bottom nav history tab label"
+  },
+  "navSettings": "Settings",
+  "@navSettings": {
+    "description": "Bottom nav settings tab label"
+  },
+  "statusAll": "All",
+  "@statusAll": {
+    "description": "Filter status for all series"
+  },
+  "statusWatching": "Watching",
+  "@statusWatching": {
+    "description": "Watch status watching"
+  },
+  "statusPlanToWatch": "Plan to Watch",
+  "@statusPlanToWatch": {
+    "description": "Watch status plan to watch"
+  },
+  "statusCompleted": "Completed",
+  "@statusCompleted": {
+    "description": "Watch status completed"
+  },
+  "statusOnHold": "On Hold",
+  "@statusOnHold": {
+    "description": "Watch status on hold"
+  },
+  "statusDropped": "Dropped",
+  "@statusDropped": {
+    "description": "Watch status dropped"
+  },
+  "libraryTitle": "Library",
+  "@libraryTitle": {
+    "description": "Library view title"
+  },
+  "homeSectionWatching": "Watching",
+  "@homeSectionWatching": {
+    "description": "Home section title for watching series"
+  },
+  "homeSectionCaughtUp": "Caught Up",
+  "@homeSectionCaughtUp": {
+    "description": "Home section title for caught up series"
+  },
+  "homeSectionOnHoldFinished": "On Hold / Finished",
+  "@homeSectionOnHoldFinished": {
+    "description": "Home section title for on hold or finished series"
+  },
+  "homeUpToDateTitle": "You're all caught up!",
+  "@homeUpToDateTitle": {
+    "description": "Header when user has watched all available episodes"
+  },
+  "homeUpToDateDescription": "No unwatched episodes waiting for you.",
+  "@homeUpToDateDescription": {
+    "description": "Description when user has watched all available episodes"
+  },
+  "homeUpToDateAction": "Discover Shows",
+  "@homeUpToDateAction": {
+    "description": "Action button to discover new shows"
+  },
+  "markAllCaughtUpAction": "Mark all aired episodes as watched",
+  "@markAllCaughtUpAction": {
+    "description": "Action to mark all episodes caught up"
+  },
+  "sectionCollapseSemantics": "Toggle {section} section",
+  "@sectionCollapseSemantics": {
+    "description": "Accessibility action to collapse or expand a section",
+    "placeholders": {
+      "section": {
+        "type": "String"
+      }
+    }
+  },
+  "librarySearchHint": "Filter library...",
+  "@librarySearchHint": {
+    "description": "Hint text for library filter search bar"
+  },
+  "libraryEmptyTitle": "Your library is empty",
+  "@libraryEmptyTitle": {
+    "description": "Empty state title for library"
+  },
+  "libraryEmptyDescription": "Search TMDB & AniList to track TV series, anime, seasons, and episodes.",
+  "@libraryEmptyDescription": {
+    "description": "Empty state description for library"
+  },
+  "libraryEmptyAction": "Discover Shows",
+  "@libraryEmptyAction": {
+    "description": "Action button on empty library"
+  },
+  "libraryFilterEmptyTitle": "No titles match this filter",
+  "@libraryFilterEmptyTitle": {
+    "description": "Empty state title when search or filter has no results"
+  },
+  "libraryFilterEmptyDescription": "Try clearing your search or selecting another watch status.",
+  "@libraryFilterEmptyDescription": {
+    "description": "Empty state description when filter has no results"
+  },
+  "libraryClearFilters": "Clear filters",
+  "@libraryClearFilters": {
+    "description": "Action button to clear active filters"
+  },
+  "libraryUnwatchedEpisodes": "{count} unwatched",
+  "@libraryUnwatchedEpisodes": {
+    "description": "Count of unwatched episodes badge",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "episodesWatchedProgress": "Ep. {episode}",
+  "@episodesWatchedProgress": {
+    "description": "Last watched episode label",
+    "placeholders": {
+      "episode": {
+        "type": "String"
+      }
+    }
+  },
+  "removeFromLibrary": "Remove from library",
+  "@removeFromLibrary": {
+    "description": "Action to remove series from library"
+  },
+  "removeFromLibraryConfirmTitle": "Remove from library?",
+  "@removeFromLibraryConfirmTitle": {
+    "description": "Confirmation title for removing series"
+  },
+  "removeFromLibraryConfirmBody": "This removes the series and its watch progress from your profile. Watch history events remain intact.",
+  "@removeFromLibraryConfirmBody": {
+    "description": "Confirmation message for removing series"
+  },
+  "cancelAction": "Cancel",
+  "@cancelAction": {
+    "description": "Cancel button label"
+  },
+  "confirmAction": "Confirm",
+  "@confirmAction": {
+    "description": "Confirm button label"
+  },
+  "removeAction": "Remove",
+  "@removeAction": {
+    "description": "Remove button label"
+  },
+  "retryAction": "Retry",
+  "@retryAction": {
+    "description": "Retry button label"
+  },
+  "refreshTooltip": "Refresh",
+  "@refreshTooltip": {
+    "description": "Refresh button tooltip"
+  },
+  "saveAction": "Save",
+  "@saveAction": {
+    "description": "Save button label"
+  },
+  "deleteAction": "Delete",
+  "@deleteAction": {
+    "description": "Delete button label"
+  },
+  "editAction": "Edit",
+  "@editAction": {
+    "description": "Edit button label"
+  },
+  "closeAction": "Close",
+  "@closeAction": {
+    "description": "Close button label"
+  },
+  "loadingLabel": "Loading...",
+  "@loadingLabel": {
+    "description": "Loading indicator label"
+  },
+  "genericErrorTitle": "Something went wrong",
+  "@genericErrorTitle": {
+    "description": "Generic error title"
+  },
+  "discoverTitle": "Discover",
+  "@discoverTitle": {
+    "description": "Discover view title"
+  },
+  "discoverSearchHint": "Search TV series & anime...",
+  "@discoverSearchHint": {
+    "description": "Search input hint for discover view"
+  },
+  "discoverPopularHeader": "Trending & Popular",
+  "@discoverPopularHeader": {
+    "description": "Header for trending shows in discover"
+  },
+  "discoverResultsHeader": "Search results",
+  "@discoverResultsHeader": {
+    "description": "Header for search results"
+  },
+  "discoverEmptyTitle": "No series found",
+  "@discoverEmptyTitle": {
+    "description": "Title when search returns no shows"
+  },
+  "discoverEmptyDescription": "No matching series or anime found for your query.",
+  "@discoverEmptyDescription": {
+    "description": "Description when search returns no shows"
+  },
+  "discoverRateLimitError": "API rate limit reached. Please wait a moment and retry.",
+  "@discoverRateLimitError": {
+    "description": "Error message when rate limited"
+  },
+  "discoverOfflineNotice": "Offline mode: showing cached results where available.",
+  "@discoverOfflineNotice": {
+    "description": "Notice when offline"
+  },
+  "seriesDetailTitle": "Series Details",
+  "@seriesDetailTitle": {
+    "description": "Details view title"
+  },
+  "addToLibrary": "Add to Library",
+  "@addToLibrary": {
+    "description": "Add show to library button"
+  },
+  "inLibrary": "In Library",
+  "@inLibrary": {
+    "description": "Indicates show is in library"
+  },
+  "changeStatus": "Change status",
+  "@changeStatus": {
+    "description": "Change watch status button"
+  },
+  "synopsisTitle": "Overview",
+  "@synopsisTitle": {
+    "description": "Overview/synopsis section title"
+  },
+  "noSynopsis": "No overview available.",
+  "@noSynopsis": {
+    "description": "Fallback text when overview is missing"
+  },
+  "episodesProgressFraction": "Ep. {watched} / {total}",
+  "@episodesProgressFraction": {
+    "description": "Episodes progress count",
+    "placeholders": {
+      "watched": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "nextEpisodeCountdown": "Ep. {episode} airs in {days}d {hours}h",
+  "@nextEpisodeCountdown": {
+    "description": "Countdown to next episode air date",
+    "placeholders": {
+      "episode": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "nextAirDateLabel": "Next air date: {date}",
+  "@nextAirDateLabel": {
+    "description": "Next airing date label",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "animeBadgeLabel": "Anime",
+  "@animeBadgeLabel": {
+    "description": "Badge indicating title is an anime"
+  },
+  "studioLabel": "Studio",
+  "@studioLabel": {
+    "description": "Studio production label"
+  },
+  "scoreLabel": "Score",
+  "@scoreLabel": {
+    "description": "Score/rating label"
+  },
+  "statusLabel": "Status",
+  "@statusLabel": {
+    "description": "Air status label"
+  },
+  "networkLabel": "Network",
+  "@networkLabel": {
+    "description": "Broadcasting network label"
+  },
+  "genresLabel": "Genres",
+  "@genresLabel": {
+    "description": "Genres section label"
+  },
+  "firstAirDateLabel": "First aired",
+  "@firstAirDateLabel": {
+    "description": "First air date label"
+  },
+  "watchProvidersTitle": "Where to Watch",
+  "@watchProvidersTitle": {
+    "description": "Watch providers section title"
+  },
+  "watchProvidersStream": "Stream",
+  "@watchProvidersStream": {
+    "description": "Streaming option tab or section"
+  },
+  "watchProvidersBuy": "Buy",
+  "@watchProvidersBuy": {
+    "description": "Purchase option tab or section"
+  },
+  "watchProvidersRent": "Rent",
+  "@watchProvidersRent": {
+    "description": "Rent option tab or section"
+  },
+  "noWatchProviders": "No streaming providers found in {region}.",
+  "@noWatchProviders": {
+    "description": "Message when no providers exist in the user's region",
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "watchTrailerAction": "Watch Trailer",
+  "@watchTrailerAction": {
+    "description": "Action button to open YouTube trailer"
+  },
+  "trailerUnavailable": "No trailer available.",
+  "@trailerUnavailable": {
+    "description": "Notice when trailer is not found"
+  },
+  "justWatchAttribution": "Streaming data provided by JustWatch",
+  "@justWatchAttribution": {
+    "description": "JustWatch data credit attribution"
+  },
+  "seasonsAndEpisodesTitle": "Seasons & Episodes",
+  "@seasonsAndEpisodesTitle": {
+    "description": "Seasons and episodes header"
+  },
+  "seasonLabel": "Season {number}",
+  "@seasonLabel": {
+    "description": "Season title label",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "specialsLabel": "Specials / OVAs",
+  "@specialsLabel": {
+    "description": "Label for season 0 / specials / OVAs"
+  },
+  "episodeLabel": "Ep. {number}",
+  "@episodeLabel": {
+    "description": "Episode number label",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "episodeKeyFormat": "S{season}E{episode}",
+  "@episodeKeyFormat": {
+    "description": "Standard episode key notation",
+    "placeholders": {
+      "season": {
+        "type": "String"
+      },
+      "episode": {
+        "type": "String"
+      }
+    }
+  },
+  "markEpisodeWatchedTooltip": "Mark episode as watched",
+  "@markEpisodeWatchedTooltip": {
+    "description": "Tooltip to mark episode watched"
+  },
+  "markEpisodeUnwatchedTooltip": "Mark episode as unwatched",
+  "@markEpisodeUnwatchedTooltip": {
+    "description": "Tooltip to mark episode unwatched"
+  },
+  "markSeasonWatchedTooltip": "Mark season as watched",
+  "@markSeasonWatchedTooltip": {
+    "description": "Tooltip to mark entire season watched"
+  },
+  "markPreviousWatchedTooltip": "Mark previous episodes as watched",
+  "@markPreviousWatchedTooltip": {
+    "description": "Tooltip to mark all previous episodes watched"
+  },
+  "bulkWatchSheetTitle": "Mark previous episodes as watched?",
+  "@bulkWatchSheetTitle": {
+    "description": "Bulk mark previous dialog title"
+  },
+  "bulkWatchSheetMessage": "Mark {episodeKey} and all {count} previous unwatched episodes as watched in your library?",
+  "@bulkWatchSheetMessage": {
+    "description": "Bulk mark previous confirmation message",
+    "placeholders": {
+      "episodeKey": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bulkWatchSheetConfirm": "Mark {count} Episodes",
+  "@bulkWatchSheetConfirm": {
+    "description": "Bulk mark confirm button label",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bulkWatchAllAlreadyWatched": "All previous episodes up to {episodeKey} are already watched.",
+  "@bulkWatchAllAlreadyWatched": {
+    "description": "Notice when all previous episodes are already marked watched",
+    "placeholders": {
+      "episodeKey": {
+        "type": "String"
+      }
+    }
+  },
+  "episodeAirDateLabel": "Aired {date}",
+  "@episodeAirDateLabel": {
+    "description": "Episode original broadcast date",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "episodeOverviewEmpty": "No episode description available.",
+  "@episodeOverviewEmpty": {
+    "description": "Fallback text when episode overview is empty"
+  },
+  "seasonProgressSummary": "{watched}/{total} watched",
+  "@seasonProgressSummary": {
+    "description": "Season progress ratio",
+    "placeholders": {
+      "watched": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "continueEpisodeLabel": "Continue {episodeKey}",
+  "@continueEpisodeLabel": {
+    "description": "Continue watching button label",
+    "placeholders": {
+      "episodeKey": {
+        "type": "String"
+      }
+    }
+  },
+  "profilesTitle": "Profiles",
+  "@profilesTitle": {
+    "description": "Household profiles title"
+  },
+  "switchProfileTitle": "Who is watching?",
+  "@switchProfileTitle": {
+    "description": "Switch profile prompt"
+  },
+  "addProfileButton": "Add Profile",
+  "@addProfileButton": {
+    "description": "Button to create new household profile"
+  },
+  "editProfileTitle": "Edit Profile",
+  "@editProfileTitle": {
+    "description": "Title for editing household profile"
+  },
+  "newProfileTitle": "Create Profile",
+  "@newProfileTitle": {
+    "description": "Title for creating new profile"
+  },
+  "profileNameLabel": "Profile name",
+  "@profileNameLabel": {
+    "description": "Label for profile name input"
+  },
+  "profileNameRequired": "Please enter a profile name.",
+  "@profileNameRequired": {
+    "description": "Validation error for profile name"
+  },
+  "avatarColorLabel": "Avatar Color",
+  "@avatarColorLabel": {
+    "description": "Label for avatar color selector"
+  },
+  "avatarIconLabel": "Avatar Icon",
+  "@avatarIconLabel": {
+    "description": "Label for avatar icon selector"
+  },
+  "kidsProfileToggle": "Kids Profile",
+  "@kidsProfileToggle": {
+    "description": "Switch for kids profile"
+  },
+  "kidsProfileDescription": "Restricts content to age-appropriate titles.",
+  "@kidsProfileDescription": {
+    "description": "Description of kids profile mode"
+  },
+  "deleteProfileButton": "Delete Profile",
+  "@deleteProfileButton": {
+    "description": "Button to delete a household profile"
+  },
+  "deleteProfileConfirmTitle": "Delete profile {name}?",
+  "@deleteProfileConfirmTitle": {
+    "description": "Confirmation title for deleting profile",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteProfileConfirmBody": "This will permanently delete this profile, its library, and watch progress. This action cannot be undone.",
+  "@deleteProfileConfirmBody": {
+    "description": "Confirmation body for deleting profile"
+  },
+  "cannotDeleteLastProfile": "You cannot delete the only profile.",
+  "@cannotDeleteLastProfile": {
+    "description": "Error preventing deletion of last profile"
+  },
+  "activeProfileIndicator": "Active Profile",
+  "@activeProfileIndicator": {
+    "description": "Badge indicating active profile"
+  },
+  "manageProfilesButton": "Manage Profiles",
+  "@manageProfilesButton": {
+    "description": "Button to enter manage profiles screen"
+  },
+  "historyTitle": "Watch History",
+  "@historyTitle": {
+    "description": "Watch history screen title"
+  },
+  "historyEmptyTitle": "No watch history yet",
+  "@historyEmptyTitle": {
+    "description": "Empty state title for watch history"
+  },
+  "historyEmptyDescription": "Watch an episode or season to start tracking your timeline.",
+  "@historyEmptyDescription": {
+    "description": "Empty state description for watch history"
+  },
+  "historyActionEpisodeWatched": "Watched {episodeKey} of {seriesTitle}",
+  "@historyActionEpisodeWatched": {
+    "description": "History event for single episode",
+    "placeholders": {
+      "episodeKey": {
+        "type": "String"
+      },
+      "seriesTitle": {
+        "type": "String"
+      }
+    }
+  },
+  "historyActionSeasonWatched": "Completed Season {season} of {seriesTitle} ({count} ep.)",
+  "@historyActionSeasonWatched": {
+    "description": "History event for full season",
+    "placeholders": {
+      "season": {
+        "type": "String"
+      },
+      "seriesTitle": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "historyActionBulkWatched": "Marked {count} episodes watched of {seriesTitle}",
+  "@historyActionBulkWatched": {
+    "description": "History event for bulk marked episodes",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "seriesTitle": {
+        "type": "String"
+      }
+    }
+  },
+  "historyClearButton": "Clear History",
+  "@historyClearButton": {
+    "description": "Button to clear watch history"
+  },
+  "historyClearConfirmTitle": "Clear Watch History?",
+  "@historyClearConfirmTitle": {
+    "description": "Confirmation dialog title for clearing history"
+  },
+  "historyClearConfirmBody": "This removes all logged watch history entries. Your library progress remains unchanged.",
+  "@historyClearConfirmBody": {
+    "description": "Confirmation dialog message for clearing history"
+  },
+  "settingsTitle": "Settings",
+  "@settingsTitle": {
+    "description": "Settings screen title"
+  },
+  "settingsAccountSection": "Account",
+  "@settingsAccountSection": {
+    "description": "Settings section for account"
+  },
+  "settingsSignedInAs": "Signed in as {email}",
+  "@settingsSignedInAs": {
+    "description": "Current logged in email address",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsProfilesSection": "Household Profiles",
+  "@settingsProfilesSection": {
+    "description": "Settings section for profiles"
+  },
+  "settingsAppearanceSection": "Appearance",
+  "@settingsAppearanceSection": {
+    "description": "Settings section for theme and appearance"
+  },
+  "settingsThemeMode": "Theme",
+  "@settingsThemeMode": {
+    "description": "Theme selector title"
+  },
+  "settingsThemeLight": "Daylight Ticket Cream",
+  "@settingsThemeLight": {
+    "description": "Light theme name"
+  },
+  "settingsThemeDark": "Theater OLED",
+  "@settingsThemeDark": {
+    "description": "Dark theme name"
+  },
+  "settingsThemeSystem": "System Default",
+  "@settingsThemeSystem": {
+    "description": "System theme option"
+  },
+  "settingsUiLanguage": "App Language",
+  "@settingsUiLanguage": {
+    "description": "Application display language selector"
+  },
+  "settingsContentLocale": "Preferred Content Language",
+  "@settingsContentLocale": {
+    "description": "Metadata/synopsis content language"
+  },
+  "settingsWatchRegion": "Streaming Region",
+  "@settingsWatchRegion": {
+    "description": "Streaming providers country region"
+  },
+  "settingsNotificationsSection": "Notifications",
+  "@settingsNotificationsSection": {
+    "description": "Settings section for push notifications"
+  },
+  "settingsNotificationsToggle": "New Episode Release Alerts",
+  "@settingsNotificationsToggle": {
+    "description": "Toggle switch for episode notifications"
+  },
+  "settingsNotificationsSubtitle": "Receive alerts when tracked shows or anime release new episodes.",
+  "@settingsNotificationsSubtitle": {
+    "description": "Subtitle describing notifications feature"
+  },
+  "settingsSyncTokenButton": "Sync Push Notifications Token",
+  "@settingsSyncTokenButton": {
+    "description": "Button to resync push token"
+  },
+  "settingsTokenSyncedMessage": "Push notifications token synced successfully.",
+  "@settingsTokenSyncedMessage": {
+    "description": "Snackbar message when token is synced"
+  },
+  "settingsStorageSection": "Data & Storage",
+  "@settingsStorageSection": {
+    "description": "Settings section for storage and cache"
+  },
+  "settingsClearCacheButton": "Clear Local Cache",
+  "@settingsClearCacheButton": {
+    "description": "Button to clear local API cache"
+  },
+  "settingsCacheClearedMessage": "Local cache cleared.",
+  "@settingsCacheClearedMessage": {
+    "description": "Snackbar message when cache is cleared"
+  },
+  "settingsSavedMessage": "Settings saved.",
+  "@settingsSavedMessage": {
+    "description": "Snackbar message when preferences are saved"
+  },
+  "settingsSignOutButton": "Sign Out",
+  "@settingsSignOutButton": {
+    "description": "Sign out button"
+  },
+  "settingsSignOutConfirmTitle": "Sign out of Frame?",
+  "@settingsSignOutConfirmTitle": {
+    "description": "Sign out dialog title"
+  },
+  "settingsSignOutConfirmBody": "Your library and watch history remain safely backed up in the cloud.",
+  "@settingsSignOutConfirmBody": {
+    "description": "Sign out dialog message"
+  },
+  "settingsAboutSection": "About",
+  "@settingsAboutSection": {
+    "description": "Settings section for app info"
+  },
+  "settingsAppVersion": "Version {version}",
+  "@settingsAppVersion": {
+    "description": "App version label",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "seriesCardSemantics": "{title}, {status}, {watched} of {total} episodes watched",
+  "@seriesCardSemantics": {
+    "description": "Accessibility semantics for series card",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      },
+      "watched": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "seriesCardAnimeSemantics": "{title}, Anime, {status}",
+  "@seriesCardAnimeSemantics": {
+    "description": "Accessibility semantics for anime card",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "seriesCardUnwatchedSemantics": "{count} unwatched episodes",
+  "@seriesCardUnwatchedSemantics": {
+    "description": "Accessibility semantics for unwatched count",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seriesCardProgressSemantics": "{percent}% completed",
+  "@seriesCardProgressSemantics": {
+    "description": "Accessibility semantics for completion percentage",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "statusChipSemantics": "{label} filter status",
+  "@statusChipSemantics": {
+    "description": "Accessibility semantics for status filter chip",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "episodeRowMarkWatchedSemantics": "Mark {episodeKey} as watched",
+  "@episodeRowMarkWatchedSemantics": {
+    "description": "Accessibility semantics for mark watched button",
+    "placeholders": {
+      "episodeKey": {
+        "type": "String"
+      }
+    }
+  },
+  "episodeRowMarkUnwatchedSemantics": "Mark {episodeKey} as unwatched",
+  "@episodeRowMarkUnwatchedSemantics": {
+    "description": "Accessibility semantics for mark unwatched button",
+    "placeholders": {
+      "episodeKey": {
+        "type": "String"
+      }
+    }
+  },
+  "episodeRowMarkPreviousSemantics": "Mark previous episodes as watched up to {episodeKey}",
+  "@episodeRowMarkPreviousSemantics": {
+    "description": "Accessibility semantics for mark previous watched button",
+    "placeholders": {
+      "episodeKey": {
+        "type": "String"
+      }
+    }
+  },
+  "episodeRowTapHint": "Toggle watched state",
+  "@episodeRowTapHint": {
+    "description": "Accessibility tap hint for episode row"
+  },
+  "episodeRowLongPressHint": "Mark previous episodes as watched",
+  "@episodeRowLongPressHint": {
+    "description": "Accessibility long press hint for episode row"
+  },
+  "seasonTileMarkSemantics": "{action}: Season {seasonNumber}",
+  "@seasonTileMarkSemantics": {
+    "description": "Accessibility semantics for season action",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "seasonNumber": {
+        "type": "String"
+      }
+    }
+  },
+  "progressHeaderSummary": "{watched} of {total} episodes",
+  "@progressHeaderSummary": {
+    "description": "Progress header summary text",
+    "placeholders": {
+      "watched": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "progressHeaderSemantics": "{percent}% complete, {watched} of {total} episodes watched",
+  "@progressHeaderSemantics": {
+    "description": "Accessibility semantics for progress header",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "watched": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "progressHeaderBackdropSemantics": "Backdrop banner for {title}",
+  "@progressHeaderBackdropSemantics": {
+    "description": "Accessibility semantics for backdrop image",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "progressHeaderPosterSemantics": "Poster for {title}",
+  "@progressHeaderPosterSemantics": {
+    "description": "Accessibility semantics for poster image",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "homeQuickMarkWatchedLabel": "Watch {episodeKey}",
+  "@homeQuickMarkWatchedLabel": {
+    "description": "Quick action button to mark episode watched",
+    "placeholders": {
+      "episodeKey": {
+        "type": "String"
+      }
+    }
+  },
+  "homeQuickMarkWatchedSemantics": "Watch {episodeKey}, mark {title} {episodeKey} as watched",
+  "@homeQuickMarkWatchedSemantics": {
+    "description": "Accessibility semantics for quick mark watched action",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "episodeKey": {
+        "type": "String"
+      }
+    }
+  },
+  "homeQuickMarkWatchedSuccess": "Marked {title} {episodeKey} as watched",
+  "@homeQuickMarkWatchedSuccess": {
+    "description": "Snackbar message after quick mark watched",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "episodeKey": {
+        "type": "String"
+      }
+    }
+  },
+  "detailQuickMarkLatestLabel": "Mark {episodeKey} as watched",
+  "@detailQuickMarkLatestLabel": {
+    "description": "Details quick mark watched button label",
+    "placeholders": {
+      "episodeKey": {
+        "type": "String"
+      }
+    }
+  },
+  "detailQuickMarkLatestSemantics": "Mark {episodeKey} as watched, latest unwatched episode of {title}",
+  "@detailQuickMarkLatestSemantics": {
+    "description": "Accessibility semantics for details quick mark",
+    "placeholders": {
+      "episodeKey": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "showPasswordTooltip": "Show password",
+  "@showPasswordTooltip": {
+    "description": "Tooltip to show password text"
+  },
+  "hidePasswordTooltip": "Hide password",
+  "@hidePasswordTooltip": {
+    "description": "Tooltip to hide password text"
+  },
+  "clearSearchTooltip": "Clear search query",
+  "@clearSearchTooltip": {
+    "description": "Tooltip to clear search input"
+  },
+  "profileAvatarSemantics": "Profile avatar for {name}",
+  "@profileAvatarSemantics": {
+    "description": "Accessibility semantics for profile avatar",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "switchProfileSemantics": "Switch to profile {name}",
+  "@switchProfileSemantics": {
+    "description": "Accessibility semantics for switching profile",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "externalLinkError": "Unable to open link in external browser.",
+  "@externalLinkError": {
+    "description": "Error message when external URL fails to open"
+  },
+  "episodeUnavailableNotice": "This episode is currently unavailable.",
+  "@episodeUnavailableNotice": {
+    "description": "Notice when episode is unavailable"
+  },
+  "airStatusOngoing": "Ongoing",
+  "@airStatusOngoing": {
+    "description": "Air status indicator for currently running or returning series"
+  },
+  "airStatusConcluded": "Concluded",
+  "@airStatusConcluded": {
+    "description": "Air status indicator for ended or canceled series"
+  },
+  "homeSectionCompleted": "Completed",
+  "@homeSectionCompleted": {
+    "description": "Home section title for completed concluded series"
+  },
+  "homeSectionOnHoldDropped": "On Hold / Dropped",
+  "@homeSectionOnHoldDropped": {
+    "description": "Home section title for paused or dropped series"
+  },
+  "episodeUpcomingBadge": "Unaired",
+  "@episodeUpcomingBadge": {
+    "description": "Badge label for future unaired episodes"
+  },
+  "seasonProgressAiredSummary": "{watched}/{aired} aired • {upcoming} unaired",
+  "@seasonProgressAiredSummary": {
+    "description": "Summary of watched aired episodes versus upcoming unaired episodes",
+    "placeholders": {
+      "watched": {
+        "type": "int"
+      },
+      "aired": {
+        "type": "int"
+      },
+      "upcoming": {
+        "type": "int"
+      }
+    }
+  },
+  "noAiredEpisodesNotice": "No aired episodes in this season yet.",
+  "@noAiredEpisodesNotice": {
+    "description": "Notice when a season has no broadcast episodes yet"
+  },
+  "statusCompletedConcludedOnlyHint": "Only available once the series concludes; watch all aired episodes to appear in Caught Up.",
+  "@statusCompletedConcludedOnlyHint": {
+    "description": "Hint explaining that Completed status requires the series to be concluded"
+  },
+  "statusWatchingAutoCompletedHint": "All aired episodes are watched — this concluded series is Completed.",
+  "@statusWatchingAutoCompletedHint": {
+    "description": "Hint indicating that a concluded series with all aired episodes watched is considered completed"
+  },
+  "homeSectionCountdown": "Countdown",
+  "@homeSectionCountdown": {
+    "description": "Home section title for upcoming episode and season countdowns"
+  },
+  "countdownToday": "Airs today",
+  "@countdownToday": {
+    "description": "Countdown badge text when an episode airs today"
+  },
+  "countdownTomorrow": "Tomorrow",
+  "@countdownTomorrow": {
+    "description": "Countdown badge text when an episode airs tomorrow"
+  },
+  "countdownInDays": "In {days}d",
+  "@countdownInDays": {
+    "description": "Countdown label indicating days remaining until air date",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "countdownInDaysHours": "{days}d {hours}h",
+  "@countdownInDaysHours": {
+    "description": "Countdown label indicating days and hours remaining",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "countdownInHoursMinutes": "{hours}h {minutes}m",
+  "@countdownInHoursMinutes": {
+    "description": "Countdown label indicating hours and minutes remaining",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "countdownSeasonLabel": "Season {season}",
+  "@countdownSeasonLabel": {
+    "description": "Season label on countdown card",
+    "placeholders": {
+      "season": {
+        "type": "String"
+      }
+    }
+  },
+  "airStatusUnclear": "Unclear",
+  "@airStatusUnclear": {
+    "description": "Air status indicator when broadcast status is unconfirmed or unclear"
+  }
+}
